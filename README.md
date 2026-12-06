@@ -15,15 +15,6 @@ The same script updates an existing install (`docflow update` runs it): it pulls
 
 Then, in each project: `docflow init --project <name> --note "project - <name>.md"` and `docflow deploy`.
 
-## Recording "Next"
-
-Obsidian shows a **Next** line per branch. It is never guessed from commits. Agents record it for you at the end of each round (the installed policy tells them to), or you tell the agent what you want to do next and it records that:
-
-```bash
-docflow next -- "Wire up dark mode"   # current branch
-docflow next --clear                  # nothing pending
-```
-
 ## Releases
 
 There is one version: `main`. Projects reference `Jiaze-Li/DocFlow/action@main` and Macs follow `origin/main`, so merging a pull request is the whole release.
@@ -40,7 +31,7 @@ Mac         ->  `docflow sync` projects docflow-state into the Obsidian note
 
 - One development branch = one unit. If the same branch name is reused for several pull requests, the unit lists all of them (newest first, each with its own state); each new pull request restarts the unit's lifecycle. `main`, `master`, the repository default branch and `docflow-state` are never units.
 - One distinct commit SHA = one progress event (repository-wide replay is idempotent). Two commits with identical subjects are two events.
-- The commit's **first non-empty line** is the progress text. Bodies are Git detail and are never promoted; `Next` is never inferred.
+- The commit's **first non-empty line** is the progress text. Bodies are Git detail and are never promoted.
 - PR opened → PR metadata attaches to the branch unit; PR merged → `Completed` / `Merged`; closed unmerged → `Abandoned`. Deleting a branch never deletes progress.
 - No historical backfill: only commits first exposed by a push after activation are ingested. Branches that existed at activation are forward-only; a missed Action run is reconciled by the next push for that branch.
 - GitHub validates subjects again; an invalid one produces a workflow warning/summary but is still ingested. History is never rewritten and `docflow-state` is only ever fast-forwarded.
@@ -105,7 +96,7 @@ Legacy v1 commands are documented in [`docs/LEGACY_V1.md`](docs/LEGACY_V1.md).
 
 ## Obsidian projection and automatic catch-up
 
-For commit-native units the projection comes from the commit ledger, not from text: **every distinct SHA is one entry** (two commits with the same subject stay two entries), only the first line of each message is shown (with its short SHA and date), the newest commit is **Current**, earlier ones are **History** in push order, and **Next** is `-` unless a person wrote one. Units without commits (v1) render as before. Presentation lives in `src/render.js` and can change without touching capture.
+For commit-native units the projection comes from the commit ledger, not from text: **every distinct SHA is one entry** (two commits with the same subject stay two entries), only the first line of each message is shown (with its short SHA and date), the newest commit is **Current**, and earlier ones are **History** in push order. Units without commits (v1) render as before. Presentation lives in `src/render.js` and can change without touching capture.
 
 Obsidian is refreshed with no model and no resident daemon:
 
