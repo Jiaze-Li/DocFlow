@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-06T09:15:51.253Z",
+  "updatedAt": "2026-12-06T09:38:51.130Z",
   "task": {
     "id": "feat/remove-next",
     "branch": "feat/remove-next",
@@ -8,15 +8,26 @@
     "task": "Development branch: feat/remove-next",
     "started": "2026-12-06T17:15:31+08:00",
     "status": "In progress",
-    "current": "Remove docflow next command and Obsidian Next section",
+    "current": "Remove outdated Next description from README projection section",
     "next": "",
-    "history": [],
+    "history": [
+      {
+        "at": "2026-12-06T17:38:37+08:00",
+        "text": "Remove docflow next command and Obsidian Next section"
+      }
+    ],
     "commits": [
       {
         "sha": "991a26f3bb54fc61f92e9579a82d2eb01507defb",
         "branch": "feat/remove-next",
         "timestamp": "2026-12-06T17:15:31+08:00",
         "message": "Remove docflow next command and Obsidian Next section"
+      },
+      {
+        "sha": "c8141b566887a89f725ff59b534b47271377c00f",
+        "branch": "feat/remove-next",
+        "timestamp": "2026-12-06T17:38:37+08:00",
+        "message": "Remove outdated Next description from README projection section"
       }
     ],
     "pr": {
