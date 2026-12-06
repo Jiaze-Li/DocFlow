@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-06T09:15:49.384Z",
+  "updatedAt": "2026-12-06T09:15:51.253Z",
   "task": {
     "id": "feat/remove-next",
     "branch": "feat/remove-next",
@@ -19,7 +19,14 @@
         "message": "Remove docflow next command and Obsidian Next section"
       }
     ],
-    "pr": null,
+    "pr": {
+      "number": 25,
+      "state": "open",
+      "title": "Remove docflow next command and Obsidian Next section",
+      "url": "https://github.com/Jiaze-Li/DocFlow/pull/25",
+      "merged": false,
+      "updatedAt": "2026-12-06T09:15:42Z"
+    },
     "completed": null,
     "outcome": null
   }
