@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-06T09:38:51.130Z",
+  "updatedAt": "2026-12-06T09:42:11.181Z",
   "task": {
     "id": "feat/remove-next",
     "branch": "feat/remove-next",
     "title": "feat/remove-next",
     "task": "Development branch: feat/remove-next",
     "started": "2026-12-06T17:15:31+08:00",
-    "status": "In progress",
+    "status": "Completed",
     "current": "Remove outdated Next description from README projection section",
     "next": "",
     "history": [
@@ -32,13 +32,15 @@
     ],
     "pr": {
       "number": 25,
-      "state": "open",
+      "state": "closed",
       "title": "Remove docflow next command and Obsidian Next section",
       "url": "https://github.com/Jiaze-Li/DocFlow/pull/25",
-      "merged": false,
-      "updatedAt": "2026-12-06T09:38:40Z"
+      "merged": true,
+      "mergedAt": "2026-12-06T09:42:02Z",
+      "closedAt": "2026-12-06T09:42:02Z",
+      "updatedAt": "2026-12-06T09:42:02Z"
     },
-    "completed": null,
-    "outcome": null
+    "completed": "2026-12-06T09:42:02Z",
+    "outcome": "Merged"
   }
 }
