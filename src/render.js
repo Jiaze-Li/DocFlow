@@ -22,11 +22,10 @@ function entry(commit) {
 }
 
 /**
- * Current / Next / History for a unit that has recorded commits. Identity is the commit
+ * Current / History for a unit that has recorded commits. Identity is the commit
  * SHA: each distinct SHA is one line, so identical subjects never collapse. Only the first
  * line (already the stored `message`) is shown; bodies are never stored or projected.
  * Legacy v1 history lines that are not commit-derived are kept above the commit lines.
- * Next is only ever what a person wrote, never inferred from a commit.
  */
 export function commitUnitSections(task) {
   const commits = task.commits || [];
@@ -35,7 +34,6 @@ export function commitUnitSections(task) {
   const legacy = (task.history || []).filter((h) => !commitSubjects.has(h.text)).map((h) => safeText(h.text));
   return {
     current: entry(newest),
-    next: task.next || '-',
     history: [...legacy, ...commits.slice(0, -1).map(entry)],
   };
 }

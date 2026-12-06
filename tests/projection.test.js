@@ -76,7 +76,7 @@ test('every distinct SHA is projected in order; identical subjects stay distinct
   assert.doesNotMatch(block, /\*\*Task:\*\*/);
 });
 
-test('branch presentation: empty PR line, Current then Next then History, PR merge status', () => {
+test('branch presentation: empty PR line, Current then History, PR merge status, no Next section', () => {
   const base = {
     id: 'feat/presentation', branch: 'feat/presentation', title: 'feat/presentation',
     task: 'Development branch: feat/presentation', started: '2026-10-09T10:00:00Z',
@@ -92,8 +92,8 @@ test('branch presentation: empty PR line, Current then Next then History, PR mer
   assert.match(beforePr, /\*\*PR:\*\*\n/);
   assert.doesNotMatch(beforePr, /\*\*Task:\*\*/);
   assert.doesNotMatch(beforePr, /Development branch:/);
-  assert.ok(beforePr.indexOf('### Current') < beforePr.indexOf('### Next'));
-  assert.ok(beforePr.indexOf('### Next') < beforePr.indexOf('### History'));
+  assert.doesNotMatch(beforePr, /### Next/);
+  assert.ok(beforePr.indexOf('### Current') < beforePr.indexOf('### History'));
   assert.match(beforePr, /- Add branch view \(`aaaaaaa`, 2026-10-09\)/);
   const afterMerge = renderTaskUnit({
     ...base, status: 'Completed', outcome: 'Merged', completed: '2026-10-10T09:00:00Z',

@@ -15,15 +15,6 @@ The same script updates an existing install (`docflow update` runs it): it pulls
 
 Then, in each project: `docflow init --project <name> --note "project - <name>.md"` and `docflow deploy`.
 
-## Recording "Next"
-
-Obsidian shows a **Next** line per branch. It is never guessed from commits. Agents record it for you at the end of each round (the installed policy tells them to), or you tell the agent what you want to do next and it records that:
-
-```bash
-docflow next -- "Wire up dark mode"   # current branch
-docflow next --clear                  # nothing pending
-```
-
 ## Releases
 
 There is one version: `main`. Projects reference `Jiaze-Li/DocFlow/action@main` and Macs follow `origin/main`, so merging a pull request is the whole release.
@@ -40,7 +31,7 @@ Mac         ->  `docflow sync` projects docflow-state into the Obsidian note
 
 - One development branch = one unit. If the same branch name is reused for several pull requests, the unit lists all of them (newest first, each with its own state); each new pull request restarts the unit's lifecycle. `main`, `master`, the repository default branch and `docflow-state` are never units.
 - One distinct commit SHA = one progress event (repository-wide replay is idempotent). Two commits with identical subjects are two events.
-- The commit's **first non-empty line** is the progress text. Bodies are Git detail and are never promoted; `Next` is never inferred.
+- The commit's **first non-empty line** is the progress text. Bodies are Git detail and are never promoted.
 - PR opened → PR metadata attaches to the branch unit; PR merged → `Completed` / `Merged`; closed unmerged → `Abandoned`. Deleting a branch never deletes progress.
 - No historical backfill: only commits first exposed by a push after activation are ingested. Branches that existed at activation are forward-only; a missed Action run is reconciled by the next push for that branch.
 - GitHub validates subjects again; an invalid one produces a workflow warning/summary but is still ingested. History is never rewritten and `docflow-state` is only ever fast-forwarded.
