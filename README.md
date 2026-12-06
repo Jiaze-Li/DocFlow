@@ -96,7 +96,7 @@ Legacy v1 commands are documented in [`docs/LEGACY_V1.md`](docs/LEGACY_V1.md).
 
 ## Obsidian projection and automatic catch-up
 
-For commit-native units the projection comes from the commit ledger, not from text: **every distinct SHA is one entry** (two commits with the same subject stay two entries), only the first line of each message is shown (with its short SHA and date), the newest commit is **Current**, earlier ones are **History** in push order, and **Next** is `-` unless a person wrote one. Units without commits (v1) render as before. Presentation lives in `src/render.js` and can change without touching capture.
+For commit-native units the projection comes from the commit ledger, not from text: **every distinct SHA is one entry** (two commits with the same subject stay two entries), only the first line of each message is shown (with its short SHA and date), the newest commit is **Current**, and earlier ones are **History** in push order. Units without commits (v1) render as before. Presentation lives in `src/render.js` and can change without touching capture.
 
 Obsidian is refreshed with no model and no resident daemon:
 
