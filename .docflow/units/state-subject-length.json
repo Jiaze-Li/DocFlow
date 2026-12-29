@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-29T02:48:59.186Z",
+  "updatedAt": "2026-12-29T02:50:03.512Z",
   "task": {
     "id": "state-subject-length",
     "branch": "state-subject-length",
     "title": "state-subject-length",
     "task": "Development branch: state-subject-length",
     "started": "2026-12-29T10:48:40+08:00",
-    "status": "In progress",
+    "status": "Completed",
     "current": "State the commit subject length limit in the worker contract",
     "next": "",
     "history": [],
@@ -21,13 +21,15 @@
     ],
     "pr": {
       "number": 26,
-      "state": "open",
+      "state": "closed",
       "title": "State the commit subject length limit in the worker contract",
       "url": "https://github.com/Jiaze-Li/DocFlow/pull/26",
-      "merged": false,
-      "updatedAt": "2026-12-29T02:48:44Z"
+      "merged": true,
+      "mergedAt": "2026-12-29T02:49:49Z",
+      "closedAt": "2026-12-29T02:49:49Z",
+      "updatedAt": "2026-12-29T02:49:49Z"
     },
-    "completed": null,
-    "outcome": null
+    "completed": "2026-12-29T02:49:49Z",
+    "outcome": "Merged"
   }
 }
