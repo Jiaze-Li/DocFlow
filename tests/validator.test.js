@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { MAX_SUBJECT_LENGTH, formatValidationFailure, subjectOf, validateCommitMessage } from '../src/validator.js';
@@ -56,4 +57,9 @@ test('failure output says why, what to change and how to retry, and never propos
   assert.match(text, /Change:/);
   assert.match(text, /Retry:/);
   assert.match(text, /does not generate a replacement/);
+});
+
+test('the worker contract tells the length limit before the hook has to', () => {
+  const contract = readFileSync(new URL('../agent-policy/COMMON.md', import.meta.url), 'utf8');
+  assert.match(contract, new RegExp(`over ${MAX_SUBJECT_LENGTH} characters`));
 });
