@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-29T02:48:55.208Z",
+  "updatedAt": "2026-12-29T02:48:59.186Z",
   "task": {
     "id": "state-subject-length",
     "branch": "state-subject-length",
@@ -19,7 +19,14 @@
         "message": "State the commit subject length limit in the worker contract"
       }
     ],
-    "pr": null,
+    "pr": {
+      "number": 26,
+      "state": "open",
+      "title": "State the commit subject length limit in the worker contract",
+      "url": "https://github.com/Jiaze-Li/DocFlow/pull/26",
+      "merged": false,
+      "updatedAt": "2026-12-29T02:48:44Z"
+    },
     "completed": null,
     "outcome": null
   }
